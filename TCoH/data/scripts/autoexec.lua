@@ -7,8 +7,8 @@
 --
 ------------------------------------------------------------------------------
 
-version = "1.3.1"
-build = "260402a"
+version = "1.3.2"
+build = "261218a"
 lang = "RU"
 
 LOG("The Chronicle of Hamza " .. version .. " " .. build .. " " .. lang)

@@ -2210,6 +2210,11 @@
 			TActivate("Zasada_Spawn_1_tr")
 			TActivate("Zasada_Spawn_2_tr")
 
+			SetTolerance(1100, 1025, RS_ENEMY)
+			SetTolerance(1026, 1025, RS_ENEMY)
+			SetTolerance(1090, 1025, RS_ENEMY)
+			SetTolerance(1095, 1025, RS_ENEMY)
+
 			local a = GetEntityByName("StartGonka_loc")
 			if a then a:SetProperty("Active",0) end
 

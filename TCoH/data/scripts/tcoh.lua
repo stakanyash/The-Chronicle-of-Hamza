@@ -392,7 +392,20 @@ function CreateBuharaAndAivanJr()
 end
 
 function CreateMadmanZarmek()
-	CreateTeam("Bezumtsi",1062,CVector(2572.051, 267.215, 3917.664),{"TankBez","UralShot1","TankBez"},CVector(2594.501, 262.854, 3906.361), nil)
+	local AttackerPrototypes = {"UralShot", "TankBez", "Hunter01", "UralDadHamza", "Hunter02"}
+
+	local selectedProtos = {}
+	for a = 1, 3 do
+		local idx = math.random(1, table.getn(AttackerPrototypes))
+		selectedProtos[a] = AttackerPrototypes[idx]
+		DevPrint(selectedProtos)
+	end
+
+	SetVar("ZarmekFAProto0", selectedProtos[1])
+	SetVar("ZarmekFAProto1", selectedProtos[2])
+	SetVar("ZarmekFAProto2", selectedProtos[3])
+
+	CreateTeam("Bezumtsi",1062,CVector(2572.051, 267.215, 3917.664), selectedProtos, CVector(2594.501, 262.854, 3906.361), nil)
 
 	local BezPos = {CVector(getPos("MadManSpawn_firstarrive0_loc")), CVector(getPos("MadManSpawn_firstarrive1_loc")), CVector(getPos("MadManSpawn_firstarrive2_loc"))}
 
@@ -1721,46 +1734,43 @@ function ShowGoodEndNarrator()
 end
 
 function AlfaAmbushSpawn(int)
-	if int == 0 then
-		CreateTeam("AlfaAmbush0",1025,CVector(2572.051, 267.215, 3917.664),{"DemoMolokovoz1","BezHunter", "UralShot"})
+    if int ~= 0 and int ~= 1 and int ~= 2 then
+        LOG("[E] TCoH.lua ERROR in AlfaAmbushSpawn function: Invalid value!")
+        return false
+    end
 
-		for i=0,2 do
-			local AlAmVeh = getObj("AlfaAmbush0_vehicle_"..i)
-			if AlAmVeh then
-				AlAmVeh:SetGamePositionOnGround(CVector(getPos("AlfaZasada_spawn_0_veh_loc_"..i)))
-				AlAmVeh:SetRandomSkin()
-			end
-		end
+    local AttackerPrototypes = {
+        [0] = {"DemoMolokovoz1", "Hunter01", "BezHunter"},
+        [1] = {"BezHunter", "UralStartBez", "Hunter01"},
+        [2] = {"BelazShot", "BezHunter", "UralStartBez", "Hunter01", "DemoMolokovoz1"}
+    }
 
-		return true
-	elseif int == 1 then
-		CreateTeam("AlfaAmbush1",1025,CVector(2572.051, 267.215, 3917.664),{"UralStartBez","TankBez", "Hunter01"})
+    local selectedProtos = {}
 
-		for i=0,2 do
-			local AlAmVeh = getObj("AlfaAmbush1_vehicle_"..i)
-			if AlAmVeh then
-				AlAmVeh:SetGamePositionOnGround(CVector(getPos("AlfaZasada_spawn_1_veh_loc_"..i)))
-				AlAmVeh:SetRandomSkin()
-			end
-		end
+    for a = 1, 3 do
+        local idx = math.random(1, table.getn(AttackerPrototypes[int]))
+        selectedProtos[a] = AttackerPrototypes[int][idx]
+    end
 
-		return true
-	elseif int == 2 then
-		CreateTeam("AlfaAmbush2",1025,CVector(2572.051, 267.215, 3917.664),{"Hunter01","BelazShot", "Hunter01"})
+    SetVar("AmbushProto0", selectedProtos[1])
+    SetVar("AmbushProto1", selectedProtos[2])
+    SetVar("AmbushProto2", selectedProtos[3])
 
-		for i=0,2 do
-			local AlAmVeh = getObj("AlfaAmbush2_vehicle_"..i)
-			if AlAmVeh then
-				AlAmVeh:SetGamePositionOnGround(CVector(getPos("AlfaZasada_spawn_2_veh_loc_"..i)))
-				AlAmVeh:SetRandomSkin()
-			end
-		end
+    local TeamName = "AlfaAmbush" .. int
+    local SpawnPrefix = "AlfaZasada_spawn_" .. int .. "_veh_loc_"
 
-		return true
-	else
-		LOG("[E] TCoH.lua ERROR in AlfaAmbushSpawn function: Invalid value!")
-		return false
-	end
+    CreateTeam(TeamName, 1025, CVector(2572.051, 267.215, 3917.664), selectedProtos)
+
+    for i = 0, 2 do
+        local AlAmVeh = getObj(TeamName .. "_vehicle_" .. i)
+
+        if AlAmVeh then
+            AlAmVeh:SetGamePositionOnGround(CVector(getPos(SpawnPrefix .. i)))
+            AlAmVeh:SetRandomSkin()
+        end
+    end
+
+    return true
 end
 
 function MadmanInvasionTimerDeactivate()
