@@ -545,7 +545,7 @@
 			StopPlayingCustomMusic()
 			RestoreAllToleranceStatus()
 
-			TActivate("MansurLeaves_cs_start")
+			-- TActivate("MansurLeaves_cs_start")
 			trigger:Deactivate()
 		</script>
 	</trigger>
@@ -1615,6 +1615,7 @@
 			SetCameraBehindPlayerVehicle()
 
 			TActivate("MadmanBaseFight_autosave_tr")
+			TActivate("MansurLeaves_cs_start")
 
 			trigger:Deactivate()
 		</script>
