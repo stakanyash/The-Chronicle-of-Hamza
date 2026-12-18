@@ -3,7 +3,7 @@
 - **Fixed a bug** that caused ambushes during the Bukhara's escort quest to be non-hostile towards the player.
 - **Fixed a bug** that prevented the cutscene of Mansur's escape from triggering during the battle at the Madmen's base.
 - **Added randomized vehicle selection** for the first battle on the Zarmek map. **Possible prototypes:** Ural, Hunter, Tank.
-- **Added randomized vehicle selection** for ambushes during the Bukharov escort quest. **Possible prototypes:** Lorry, Hunter, Tank, Ural, Belaz.
+- **Added randomized vehicle selection** for ambushes during the Bukhara's escort quest. **Possible prototypes:** Lorry, Hunter, Tank, Ural, Belaz.
 
 ### Version 1.3.1 [260402a]
 
